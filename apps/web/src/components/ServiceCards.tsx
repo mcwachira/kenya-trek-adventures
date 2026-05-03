@@ -29,7 +29,8 @@ const ServiceCards = () => {
         "Camping equipment",
         "Route flexibility",
       ],
-        link: "/mount-kenya"
+        link: "/mount-kenya",
+        cta: "See Full Itinerary →"
     },
     {
       title: "Safari Adventures",
@@ -46,7 +47,8 @@ const ServiceCards = () => {
         "Park fees included",
         "Customizable itineraries",
       ],
-        link: "/safaris"
+        link: "/safaris",
+        cta: "View Safari Dates →"
     },
     {
       title: "Custom Adventures",
@@ -63,7 +65,8 @@ const ServiceCards = () => {
         "Private or group options",
         "Cultural experiences",
       ],
-        link: "/day-trips"
+        link: "/day-trips",
+        cta: "Get Custom Quote →"
     },
   ];
 
@@ -91,7 +94,7 @@ const ServiceCards = () => {
               <div className="relative h-48 overflow-hidden">
                 <Image
                   src={service.image}
-                  alt={service.title}
+                  alt={`${service.title} - Kenya adventure tour featuring ${service.difficulty?.toLowerCase() || 'moderate'} difficulty activities`}
                   fill
                   className="object-cover transition-transform duration-300 hover:scale-105"
                 />
@@ -141,11 +144,11 @@ const ServiceCards = () => {
                   ))}
                 </ul>
 
-                  <Link href={service.link}>
-                      <Button className="w-full bg-green-700 hover:bg-green-800 text-white">
-                          Learn More
-                      </Button>
-                  </Link>
+                <Link href={service.link}>
+                  <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-medium">
+                    {service.cta}
+                  </Button>
+                </Link>
 
               </CardContent>
             </Card>
