@@ -114,6 +114,13 @@ export const tour = defineType({
       of: [{ type: "itineraryDay" }],
       description: "Day-by-day itinerary",
     }),
+    defineField({
+      name: "spotsLeft",
+      title: "Spots Left",
+      type: "number",
+      description: "Number of available spots for the next departure (for scarcity display)",
+      validation: (Rule) => Rule.min(0),
+    }),
   ],
   preview: {
     select: {
