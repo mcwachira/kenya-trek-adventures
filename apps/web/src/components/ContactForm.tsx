@@ -74,7 +74,7 @@ const ContactForm = () => {
 
 
     return (
-        <Card className="w-full max-w-lg">
+        <Card className="w-full lg:max-w-xl">
             <CardHeader>
                 <CardTitle className="text-green-800">Send us a Message</CardTitle>
             </CardHeader>
