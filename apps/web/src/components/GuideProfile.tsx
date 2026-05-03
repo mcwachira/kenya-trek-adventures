@@ -104,7 +104,7 @@ const GuideProfile = () => {
             <div className="relative w-full h-96 rounded-xl shadow-2xl overflow-hidden">
               <Image
                 src={Guide}
-                alt="Nelson Machua - Professional Safari Guide"
+                alt="Nelson Machua - Professional Kenya safari guide with 15 years experience leading Mount Kenya and wildlife expeditions"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
