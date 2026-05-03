@@ -62,7 +62,9 @@ export async function GET(request: NextRequest) {
       tours: toursWithImageUrls,
     });
   } catch (error: any) {
-    console.error("❌ Error fetching tours:", error.message || error);
+    if (process.env.NODE_ENV === 'development') {
+      console.error("❌ Error fetching tours:", error.message || error);
+    }
     return NextResponse.json(
       {
         success: false,
