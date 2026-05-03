@@ -31,7 +31,11 @@ const fetchToursByCategory = async (
   const data = await response.json();
 
   if (!data.success) {
-    throw new Error(data.error || `Failed to fetch ${category} tours`);
+    const error = new Error(data.error || `Failed to fetch ${category} tours`);
+    if (process.env.NODE_ENV === 'development') {
+      console.error("❌ Error fetching tours:", error.message || error);
+    }
+    throw error;
   }
   return data.tours || [];
 };
