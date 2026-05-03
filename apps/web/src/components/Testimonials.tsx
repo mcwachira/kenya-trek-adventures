@@ -65,7 +65,7 @@ const Testimonials = () => {
               <div className="flex items-center mb-4">
                 <Image
                   src={testimonial.image}
-                  alt={testimonial.name}
+                  alt={`${testimonial.name} - Kenya adventure traveler with ${testimonial.rating} star review`}
                   fill
                   sizes="48px"
                   className="object-cover"
