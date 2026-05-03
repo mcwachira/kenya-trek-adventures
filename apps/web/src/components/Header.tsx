@@ -2,13 +2,21 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+} from "@/components/ui/sheet";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
   const { t } = useTranslation();
 
   const navigation = [
@@ -18,21 +26,19 @@ const Header = () => {
     { name: "About", href: "/about" },
     { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
-
-    // temporary
-    // { name: "Dashboard", href: "/dashboard" },
   ];
 
   return (
-    <header className="fixed top-0 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-green-100 dark:border-gray-800 z-50">
+    <header className="fixed top-0 w-full bg-white/95 dark:bg-brand-navy/95 backdrop-blur-md border-b border-border z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 xl:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
+          {/* Logo */}
+          <div className="flex items-center flex-shrink-0">
             <Link
               href="/"
-              className="text-2xl font-bold text-green-800 dark:text-green-400"
+              className="text-xl md:text-2xl font-bold gradient-text-teal"
             >
-              Kenya Trek Adventures
+              Kenya Trek
             </Link>
           </div>
 
@@ -43,7 +49,11 @@ const Header = () => {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-green-700 dark:text-green-300 hover:text-orange-600 dark:hover:text-orange-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+                  className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                    pathname === item.href
+                      ? "text-brand-teal font-medium border-b-2 border-brand-orange"
+                      : "text-foreground/80 hover:text-brand-teal"
+                  }`}
                 >
                   {item.name}
                 </a>
@@ -51,7 +61,11 @@ const Header = () => {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-green-700 dark:text-green-300 hover:text-orange-600 dark:hover:text-orange-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+                  className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                    pathname === item.href
+                      ? "text-brand-teal font-medium border-b-2 border-brand-orange"
+                      : "text-foreground/80 hover:text-brand-teal"
+                  }`}
                 >
                   {item.name}
                 </Link>
@@ -59,64 +73,100 @@ const Header = () => {
             )}
           </nav>
 
+          {/* Desktop Actions */}
           <div className="hidden xl:flex items-center space-x-4">
             <ThemeToggle />
             <LanguageSwitcher />
             <Link href="/contact">
-              <Button className="bg-orange-600 hover:bg-orange-700 text-white">
+              <Button className="bg-brand-orange hover:bg-brand-orange-dark text-white btn-orange-glow rounded-[--radius] px-5 py-2 font-semibold text-sm transition-all duration-200">
                 {t("nav.bookNow")}
               </Button>
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile: Book + Hamburger */}
           <div className="xl:hidden flex items-center space-x-2">
             <ThemeToggle />
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-green-700 dark:text-green-300 hover:text-orange-600"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            <Link href="/contact" className="hidden sm:inline-flex">
+              <Button
+                size="sm"
+                className="bg-brand-orange hover:bg-brand-orange-dark text-white btn-orange-glow rounded-[--radius] px-5 py-2 font-semibold text-sm transition-all duration-200"
+              >
+                {t("nav.bookNow")}
+              </Button>
+            </Link>
+            <Link href="/contact" className="sm:hidden">
+              <Button
+                size="sm"
+                className="bg-brand-orange hover:bg-brand-orange-dark text-white btn-orange-glow rounded-[--radius] px-3 py-2 font-semibold text-xs transition-all duration-200"
+              >
+                Book
+              </Button>
+            </Link>
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <button className="text-muted-foreground hover:text-brand-teal p-2 transition-colors duration-200">
+                  <Menu size={24} />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-card dark:bg-brand-navy border-border">
+                <div className="flex flex-col h-full">
+                  <div className="flex items-center justify-between py-4 border-b border-border">
+                    <span className="text-xl font-bold gradient-text-teal">
+                      Menu
+                    </span>
+                    <SheetClose asChild>
+                      <button className="text-muted-foreground hover:text-brand-teal p-2 transition-colors duration-200">
+                        <X size={24} />
+                      </button>
+                    </SheetClose>
+                  </div>
+                  <nav className="flex flex-col gap-2 py-6 flex-1">
+                    {navigation.map((item) =>
+                      item.href.startsWith("#") ? (
+                        <a
+                          key={item.name}
+                          href={item.href}
+                          onClick={() => setIsOpen(false)}
+                          className={`px-4 py-3 text-lg rounded-lg font-medium transition-colors ${
+                            pathname === item.href
+                              ? "text-brand-teal bg-brand-teal/10"
+                              : "text-foreground/80 hover:text-brand-teal hover:bg-secondary dark:hover:bg-brand-navy-light"
+                          }`}
+                        >
+                          {item.name}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.name}
+                          href={item.href}
+                          onClick={() => setIsOpen(false)}
+                          className={`px-4 py-3 text-lg rounded-lg font-medium transition-colors ${
+                            pathname === item.href
+                              ? "text-brand-teal bg-brand-teal/10"
+                              : "text-foreground/80 hover:text-brand-teal hover:bg-secondary dark:hover:bg-brand-navy-light"
+                          }`}
+                        >
+                          {item.name}
+                        </Link>
+                      ),
+                    )}
+                  </nav>
+                  <div className="py-4 border-t border-border space-y-4">
+                    <Link href="/contact" onClick={() => setIsOpen(false)}>
+                      <Button className="w-full bg-brand-orange hover:bg-brand-orange-dark text-white btn-orange-glow rounded-[--radius] px-5 py-2 font-semibold text-sm transition-all duration-200">
+                        {t("nav.bookNow")}
+                      </Button>
+                    </Link>
+                    <div className="flex justify-center">
+                      <LanguageSwitcher />
+                    </div>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="xl:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-white dark:bg-gray-900 border-t border-green-100 dark:border-gray-800">
-              {navigation.map((item) =>
-                item.href.startsWith("#") ? (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="block px-3 py-2 text-green-700 dark:text-green-300 hover:text-orange-600 dark:hover:text-orange-400 text-base font-medium"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </a>
-                ) : (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="block px-3 py-2 text-green-700 dark:text-green-300 hover:text-orange-600 dark:hover:text-orange-400 text-base font-medium"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ),
-              )}
-              <div className="px-3 py-2 flex items-center justify-between">
-                <LanguageSwitcher />
-                <Link href="/contact">
-                  <Button className="bg-orange-600 hover:bg-orange-700 text-white">
-                    {t("nav.bookNow")}
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </header>
   );
